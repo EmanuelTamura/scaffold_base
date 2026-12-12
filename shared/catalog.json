@@ -1,0 +1,199 @@
+{
+  "brand": {
+    "name": "Hamburger Rapid",
+    "tagline": "Hamburguesas de autor, listas en minutos.",
+    "currency": "USD"
+  },
+  "levels": {
+    "1": { "label": "Clásica", "tone": "classic" },
+    "2": { "label": "Especial", "tone": "special" },
+    "3": { "label": "Gourmet", "tone": "gourmet" },
+    "4": { "label": "Realeza", "tone": "royal" }
+  },
+  "burgers": [
+    {
+      "id": 1,
+      "slug": "rey-de-las-burgers",
+      "name": "Rey de las Burgers",
+      "category": "A la Parrilla",
+      "price": 14.99,
+      "level": 4,
+      "stock": 45,
+      "calories": 980,
+      "prepTime": 9,
+      "tagline": "La corona de la casa.",
+      "description": "Carne 100% Angus a la parrilla de roble, cheddar añejo fundido, cebolla caramelizada al bourbon y panceta crocante en pan brioche dorado.",
+      "ingredients": ["Angus 200 g", "Cheddar añejo", "Cebolla al bourbon", "Panceta crocante", "Pan brioche"],
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 2,
+      "slug": "burger-real-clasica",
+      "name": "Burger Real Clásica",
+      "category": "Clásicas",
+      "price": 8.9,
+      "level": 1,
+      "stock": 80,
+      "calories": 620,
+      "prepTime": 5,
+      "tagline": "El sabor que empezó todo.",
+      "description": "Medallón de res a la plancha, queso americano, lechuga, tomate, pepinillos y nuestra salsa real en pan con sésamo.",
+      "ingredients": ["Res 150 g", "Queso americano", "Lechuga", "Tomate", "Salsa real"],
+      "image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 3,
+      "slug": "burger-real-doble",
+      "name": "Burger Real Doble",
+      "category": "Dobles",
+      "price": 12.5,
+      "level": 3,
+      "stock": 60,
+      "calories": 890,
+      "prepTime": 7,
+      "tagline": "Doble carne, doble realeza.",
+      "description": "Dos medallones smash con costra caramelizada, doble queso americano, pepinillos agridulces y aderezo imperial.",
+      "ingredients": ["2 × Res smash 120 g", "Doble queso", "Pepinillos", "Aderezo imperial", "Pan de papa"],
+      "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 4,
+      "slug": "burger-doble-especial",
+      "name": "Burger Doble Especial",
+      "category": "Dobles",
+      "price": 13.9,
+      "level": 3,
+      "stock": 50,
+      "calories": 940,
+      "prepTime": 8,
+      "tagline": "La favorita de los que repiten.",
+      "description": "Doble medallón a las brasas, queso provolone, champiñones salteados, cebolla crispy y alioli de ajo asado.",
+      "ingredients": ["2 × Res 140 g", "Provolone", "Champiñones", "Cebolla crispy", "Alioli asado"],
+      "image": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 5,
+      "slug": "clasica-rapid",
+      "name": "Clásica Rapid",
+      "category": "Clásicas",
+      "price": 6.9,
+      "level": 1,
+      "stock": 120,
+      "calories": 540,
+      "prepTime": 4,
+      "tagline": "Simple, rápida, perfecta.",
+      "description": "Medallón de res jugoso, queso cheddar, ketchup casero, mostaza y cebolla picada en pan suave.",
+      "ingredients": ["Res 130 g", "Cheddar", "Ketchup casero", "Mostaza", "Cebolla"],
+      "image": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 6,
+      "slug": "cheese-rapid",
+      "name": "Cheeseburger Rapid",
+      "category": "Clásicas",
+      "price": 7.5,
+      "level": 1,
+      "stock": 110,
+      "calories": 600,
+      "prepTime": 4,
+      "tagline": "Queso en cada mordida.",
+      "description": "Res a la plancha con triple capa de queso fundido, pepinillos y salsa de la casa.",
+      "ingredients": ["Res 140 g", "Triple queso", "Pepinillos", "Salsa de la casa"],
+      "image": "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 7,
+      "slug": "crispy-royal",
+      "name": "Crispy Royal de Pollo",
+      "category": "Pollo Crispy",
+      "price": 10.9,
+      "level": 2,
+      "stock": 55,
+      "calories": 760,
+      "prepTime": 7,
+      "tagline": "Crujiente por fuera, jugosa por dentro.",
+      "description": "Pechuga marinada 24 h en suero de leche y especias, coleslaw de manzana y emulsión honey mustard.",
+      "ingredients": ["Pollo crispy 180 g", "Coleslaw de manzana", "Honey mustard", "Pan brioche"],
+      "image": "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 8,
+      "slug": "bbq-ahumada",
+      "name": "BBQ Ahumada",
+      "category": "A la Parrilla",
+      "price": 11.4,
+      "level": 2,
+      "stock": 48,
+      "calories": 850,
+      "prepTime": 8,
+      "tagline": "Humo, fuego y salsa BBQ.",
+      "description": "Res ahumada en madera de nogal, salsa BBQ de la casa, aros de cebolla y cheddar ahumado.",
+      "ingredients": ["Res 180 g", "BBQ casera", "Aros de cebolla", "Cheddar ahumado"],
+      "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 9,
+      "slug": "trufa-negra",
+      "name": "Trufa Negra Gourmet",
+      "category": "Edición Gourmet",
+      "price": 16.9,
+      "level": 4,
+      "stock": 25,
+      "calories": 910,
+      "prepTime": 10,
+      "tagline": "Nuestra edición de autor.",
+      "description": "Wagyu a la parrilla, queso brie fundido, rúcula fresca y mayonesa de trufa negra en pan de masa madre.",
+      "ingredients": ["Wagyu 180 g", "Brie", "Rúcula", "Mayo de trufa", "Pan de masa madre"],
+      "image": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": 10,
+      "slug": "veggie-garden",
+      "name": "Veggie Garden",
+      "category": "Vegetariana",
+      "price": 9.9,
+      "level": 2,
+      "stock": 40,
+      "calories": 520,
+      "prepTime": 6,
+      "tagline": "100% vegetal, 100% sabor.",
+      "description": "Medallón de garbanzo y quinoa, aguacate, tomate confitado, brotes frescos y salsa de yogur con hierbas.",
+      "ingredients": ["Garbanzo y quinoa", "Aguacate", "Tomate confitado", "Brotes", "Yogur a las hierbas"],
+      "image": "https://images.unsplash.com/photo-1520072959219-c595dc870360?w=800&auto=format&fit=crop&q=80"
+    }
+  ],
+  "offers": [
+    {
+      "id": "realeza-15",
+      "title": "Semana Realeza",
+      "description": "15% de descuento en el Rey de las Burgers.",
+      "burgerId": 1,
+      "discountPct": 15,
+      "tag": "-15%"
+    },
+    {
+      "id": "doble-martes",
+      "title": "Martes Doble",
+      "description": "La Burger Real Doble a precio especial todo el día.",
+      "burgerId": 3,
+      "discountPct": 20,
+      "tag": "-20%"
+    },
+    {
+      "id": "clasica-feliz",
+      "title": "Hora Clásica",
+      "description": "Clásica Rapid con descuento de 5 p.m. a 7 p.m.",
+      "burgerId": 5,
+      "discountPct": 25,
+      "tag": "-25%"
+    },
+    {
+      "id": "gourmet-10",
+      "title": "Noche Gourmet",
+      "description": "Trufa Negra Gourmet con 10% de descuento.",
+      "burgerId": 9,
+      "discountPct": 10,
+      "tag": "-10%"
+    }
+  ]
+}

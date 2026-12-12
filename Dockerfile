@@ -7,6 +7,7 @@ WORKDIR /app/ecommerce
 COPY apps/ecommerce/package*.json ./
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
+COPY shared/ /shared/
 COPY apps/ecommerce/ ./
 RUN npm run build
 
@@ -19,6 +20,7 @@ WORKDIR /app/pwa
 COPY apps/pwa/package*.json ./
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
+COPY shared/ /shared/
 COPY apps/pwa/ ./
 RUN npm run build
 
@@ -31,6 +33,7 @@ WORKDIR /app/admin
 COPY apps/admin/package*.json ./
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
+COPY shared/ /shared/
 COPY apps/admin/ ./
 RUN npm run build
 
@@ -49,6 +52,7 @@ RUN cd server && if [ -f package-lock.json ]; then npm ci --omit=dev; else npm i
 
 # 2. Copiar código fuente del backend
 COPY server/ ./server/
+COPY shared/ ./shared/
 
 # 3. Copiar las 3 capas compiladas al directorio público del backend
 COPY --from=builder-ecommerce /app/ecommerce/dist ./server/public/ecommerce

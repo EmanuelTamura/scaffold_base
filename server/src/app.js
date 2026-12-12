@@ -78,7 +78,7 @@ if (hasBuild(ecommercePath)) {
       <html lang="es">
       <head>
         <meta charset="UTF-8" />
-        <title>NextCollege Rapid Platform</title>
+        <title>Hamburger Rapid Platform</title>
         <style>
           body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
           .card { background: #1e293b; padding: 2.5rem; border-radius: 1rem; max-width: 650px; text-align: center; border: 1px solid #334155; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
@@ -92,14 +92,14 @@ if (hasBuild(ecommercePath)) {
       </head>
       <body>
         <div class="card">
-          <h1>🚀 NextCollege Rapid Platform</h1>
+          <h1>🚀 Hamburger Rapid Platform</h1>
           <div class="badge">Listo para Dokploy CI/CD</div>
           <p>Servidor backend activo. Si estás viendo esta pantalla localmente, ejecuta <code>npm run build:all</code> para compilar las 3 capas, o despliega en Dokploy usando el <code>Dockerfile</code>.</p>
           <div class="links">
             <a class="btn" href="/app">📱 PWA Mobile</a>
             <a class="btn" href="/admin">⚙️ Panel Admin</a>
             <a class="btn" style="background:#10b981;" href="/api/health">🩺 Health Check</a>
-            <a class="btn" style="background:#6366f1;" href="/api/products">📦 API Productos</a>
+            <a class="btn" style="background:#6366f1;" href="/api/products">🍔 API Hamburguesas</a>
           </div>
           <div class="status">
             <div>• Puerto: ${PORT}</div>
@@ -118,7 +118,7 @@ async function start() {
   await db.initDB();
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`=======================================================`);
-    console.log(`🚀 NextCollege Platform ejecutándose en puerto ${PORT}`);
+    console.log(`🍔 Hamburger Rapid ejecutándose en puerto ${PORT}`);
     console.log(`   - E-commerce:  http://localhost:${PORT}/`);
     console.log(`   - PWA Mobile:  http://localhost:${PORT}/app`);
     console.log(`   - Panel Admin: http://localhost:${PORT}/admin`);

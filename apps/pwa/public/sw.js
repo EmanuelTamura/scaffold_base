@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nextcollege-pwa-v1';
+const CACHE_NAME = 'hamburger-rapid-pwa-v2';
 const ASSETS_TO_CACHE = [
   '/app/',
   '/app/index.html',
@@ -32,6 +32,14 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.url.includes('/api/')) {
+    return;
+  }
+
+  // Navegaciones: red primero para recibir siempre la última versión desplegada
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match('/app/index.html'))
+    );
     return;
   }
 

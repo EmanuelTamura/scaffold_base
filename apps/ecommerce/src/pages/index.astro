@@ -1,6 +1,13 @@
 ---
 // apps/ecommerce/src/pages/index.astro
-const title = "Bienvenidos a NextCollege";
+// Landing comercial de Hamburger Rapid
+import catalog from '../../../../shared/catalog.json';
+
+const { brand, burgers, levels } = catalog;
+const hero = burgers.find((b) => b.slug === 'rey-de-las-burgers') ?? burgers[0];
+const money = (n: number) => `$${n.toFixed(2)}`;
+const levelOf = (lvl: number) => (levels as Record<string, { label: string; tone: string }>)[String(lvl)];
+const fromPrice = Math.min(...burgers.map((b) => b.price));
 ---
 
 <!DOCTYPE html>
@@ -8,127 +15,388 @@ const title = "Bienvenidos a NextCollege";
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title}</title>
+  <title>{brand.name} · {brand.tagline}</title>
+  <meta name="description" content="Hamburguesas clásicas y de autor: Rey de las Burgers, Burger Real Clásica, Burger Real Doble y más. Pide en minutos." />
+  <meta name="theme-color" content="#FBF7F0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #090d16;
-      --card: #131b2e;
-      --border: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #2563eb;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      text-align: center;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(37, 99, 235, 0.1);
-      border: 1px solid rgba(37, 99, 235, 0.3);
-      color: #38bdf8;
-      padding: 0.4rem 1rem;
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-    }
-    h1 {
-      font-size: 3.5rem;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 1.25rem;
-      background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    p {
-      color: var(--text-muted);
-      font-size: 1.2rem;
-      max-width: 600px;
-      margin-bottom: 2.5rem;
-      line-height: 1.6;
-    }
-    .nav-cards {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 700px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 1.25rem 1.75rem;
-      border-radius: 1rem;
-      text-decoration: none;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
-    }
-    footer {
-      margin-top: 4rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="badge">🚀 Scaffold Base &bull; MasterClass CI/CD</div>
-  <h1>Bienvenidos a NextCollege</h1>
-  <p>
-    Plataforma base lista para desarrollo acelerado con Inteligencia Artificial y Entrega Continua en Dokploy.
-  </p>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="/" class="logo" aria-label={brand.name}>
+        <span class="logo-mark">HR</span>
+        <span class="logo-text">Hamburger <em>Rapid</em></span>
+      </a>
+      <nav class="nav">
+        <a href="#menu">Menú</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="/admin">Admin</a>
+      </nav>
+      <a href="/app" class="btn btn-dark">Ordenar ahora</a>
+    </div>
+  </header>
 
-  <div class="nav-cards">
-    <a href="/app" class="card">
-      <span style="font-size: 1.5rem;">📱</span>
-      <div style="text-align: left;">
-        <div>Ver PWA Mobile</div>
-        <small style="color: var(--text-muted); font-size: 0.75rem;">/app</small>
+  <main>
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Nueva carta · Temporada 2026</span>
+        <h1>Hamburguesas de autor,<br /><span class="accent">listas en minutos.</span></h1>
+        <p class="lead">
+          Carne seleccionada, pan horneado cada mañana y salsas de la casa. Desde la
+          Burger Real Clásica hasta el Rey de las Burgers: diez recetas pensadas para repetir.
+        </p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn btn-accent">Ver el menú</a>
+          <a href="/app" class="btn btn-ghost">Pedir desde la app →</a>
+        </div>
+        <dl class="stats">
+          <div><dt>{burgers.length}</dt><dd>variantes destacadas</dd></div>
+          <div><dt>~6 min</dt><dd>tiempo de preparación</dd></div>
+          <div><dt>4.9★</dt><dd>valoración de clientes</dd></div>
+        </dl>
       </div>
-    </a>
-    <a href="/admin" class="card">
-      <span style="font-size: 1.5rem;">⚙️</span>
-      <div style="text-align: left;">
-        <div>Panel Administrativo</div>
-        <small style="color: var(--text-muted); font-size: 0.75rem;">/admin</small>
-      </div>
-    </a>
-    <a href="/api/health" class="card">
-      <span style="font-size: 1.5rem;">🩺</span>
-      <div style="text-align: left;">
-        <div>Health Check API</div>
-        <small style="color: var(--text-muted); font-size: 0.75rem;">/api/health</small>
-      </div>
-    </a>
-  </div>
+      <figure class="hero-art">
+        <img src={hero.image} alt={hero.name} loading="eager" />
+        <figcaption class="hero-card">
+          <span class="badge tone-royal">♛ {levelOf(hero.level).label}</span>
+          <strong>{hero.name}</strong>
+          <span class="hero-price">{money(hero.price)}</span>
+        </figcaption>
+      </figure>
+    </section>
 
-  <footer>
-    NextCollege Scaffold &bull; Astro + React + Node.js + MySQL + Dokploy
+    <!-- CATÁLOGO -->
+    <section id="menu" class="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">El menú</span>
+            <h2>Nuestras {burgers.length} favoritas</h2>
+            <p class="muted">Desde {money(fromPrice)}. Cada insignia indica el nivel de especialidad de la receta.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filtrar por especialidad">
+            <button class="chip is-active" data-filter="all">Todas</button>
+            {Object.entries(levels).map(([lvl, l]) => (
+              <button class="chip" data-filter={lvl}>{l.label}</button>
+            ))}
+          </div>
+        </div>
+
+        <ul class="grid">
+          {burgers.map((b) => {
+            const l = levelOf(b.level);
+            return (
+              <li class="card" data-level={b.level}>
+                <div class="card-media">
+                  <img src={b.image} alt={b.name} loading="lazy" />
+                  <span class={`badge tone-${l.tone}`}>
+                    {'★'.repeat(b.level)} {l.label}
+                  </span>
+                </div>
+                <div class="card-body">
+                  <span class="card-cat">{b.category}</span>
+                  <h3>{b.name}</h3>
+                  <p class="muted">{b.tagline}</p>
+                  <div class="card-foot">
+                    <span class="price">{money(b.price)}</span>
+                    <button class="btn btn-outline btn-sm" data-open={b.slug}>Ver detalles</button>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" class="wrap steps">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>Del antojo a tu mesa en tres pasos</h2>
+      <ol>
+        <li><span>01</span><h3>Elige</h3><p class="muted">Explora el menú y descubre las ofertas de la semana en la app.</p></li>
+        <li><span>02</span><h3>Ordena</h3><p class="muted">Arma tu pedido y confírmalo en segundos, sin filas.</p></li>
+        <li><span>03</span><h3>Disfruta</h3><p class="muted">Sigue el estado de tu orden en tiempo real hasta que llegue.</p></li>
+      </ol>
+      <div class="cta-band">
+        <div>
+          <h3>¿Listo para pedir?</h3>
+          <p>Instala la app Hamburger Rapid y recibe ofertas exclusivas.</p>
+        </div>
+        <a href="/app" class="btn btn-light">Abrir la app</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 {brand.name}. Todos los derechos reservados.</span>
+      <span class="muted">Astro · React · Node.js · MySQL</span>
+    </div>
   </footer>
+
+  <!-- MODAL DE DETALLES -->
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <button class="detail-close" data-close aria-label="Cerrar">×</button>
+    <div class="detail-grid">
+      <img id="detail-img" alt="" />
+      <div class="detail-body">
+        <span id="detail-badge" class="badge"></span>
+        <span id="detail-cat" class="card-cat"></span>
+        <h3 id="detail-title"></h3>
+        <p id="detail-desc" class="muted"></p>
+        <h4>Ingredientes</h4>
+        <ul id="detail-ingredients" class="tags"></ul>
+        <div class="detail-meta">
+          <div><small>Calorías</small><strong id="detail-cal"></strong></div>
+          <div><small>Preparación</small><strong id="detail-prep"></strong></div>
+          <div><small>Precio</small><strong id="detail-price" class="price"></strong></div>
+        </div>
+        <a id="detail-cta" href="/app" class="btn btn-accent btn-block">Pedir en la app</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="catalog-data" set:html={JSON.stringify({ burgers, levels })}></script>
+  <script>
+    type Burger = {
+      slug: string; name: string; category: string; price: number; level: number;
+      description: string; ingredients: string[]; calories: number; prepTime: number; image: string;
+    };
+    const data = JSON.parse(document.getElementById('catalog-data')!.textContent || '{}') as {
+      burgers: Burger[]; levels: Record<string, { label: string; tone: string }>;
+    };
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const dialog = $<HTMLDialogElement>('detail');
+
+    document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const b = data.burgers.find((x) => x.slug === btn.dataset.open);
+        if (!b) return;
+        const l = data.levels[String(b.level)];
+        $<HTMLImageElement>('detail-img').src = b.image;
+        $<HTMLImageElement>('detail-img').alt = b.name;
+        const badge = $('detail-badge');
+        badge.className = `badge tone-${l.tone}`;
+        badge.textContent = `${'★'.repeat(b.level)} ${l.label}`;
+        $('detail-cat').textContent = b.category;
+        $('detail-title').textContent = b.name;
+        $('detail-desc').textContent = b.description;
+        $('detail-cal').textContent = `${b.calories} kcal`;
+        $('detail-prep').textContent = `${b.prepTime} min`;
+        $('detail-price').textContent = `$${b.price.toFixed(2)}`;
+        $<HTMLAnchorElement>('detail-cta').href = `/app/?burger=${b.slug}`;
+        const list = $('detail-ingredients');
+        list.replaceChildren(...b.ingredients.map((i) => {
+          const li = document.createElement('li');
+          li.textContent = i;
+          return li;
+        }));
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target === dialog || target.hasAttribute('data-close')) dialog.close();
+    });
+
+    // Filtros por nivel de especialidad
+    const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      const f = chip.dataset.filter;
+      document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+        card.hidden = f !== 'all' && card.dataset.level !== f;
+      });
+    }));
+
+    // Imagen de respaldo si falla la carga remota
+    document.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => {
+      img.classList.add('img-fallback');
+      img.removeAttribute('src');
+    }, { once: true }));
+  </script>
+
+  <style is:global>
+    :root {
+      --bg: #FBF7F0;
+      --surface: #FFFFFF;
+      --surface-2: #F5EFE5;
+      --ink: #1F1A17;
+      --muted: #6F655C;
+      --line: #EADFCF;
+      --accent: #B4531F;
+      --accent-ink: #8E3E14;
+      --gold: #A9844B;
+      --radius: 20px;
+      --shadow: 0 1px 2px rgba(31,26,23,.04), 0 12px 32px -12px rgba(31,26,23,.14);
+      --display: 'Fraunces', Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); font-style: italic; }
+    .eyebrow {
+      display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: .9rem;
+    }
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
+    h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: .6rem; }
+
+    /* Botones */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      padding: .85rem 1.4rem; border-radius: 999px; font: inherit; font-weight: 700; font-size: .92rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all .2s ease;
+    }
+    .btn-sm { padding: .55rem 1rem; font-size: .82rem; }
+    .btn-block { width: 100%; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: #3A322C; }
+    .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 10px 24px -10px rgba(180,83,31,.7); }
+    .btn-accent:hover { background: var(--accent-ink); transform: translateY(-1px); }
+    .btn-ghost { color: var(--ink); }
+    .btn-ghost:hover { color: var(--accent); }
+    .btn-outline { border-color: var(--line); background: var(--surface); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-light { background: #fff; color: var(--ink); }
+
+    /* Badges de especialidad */
+    .badge {
+      display: inline-flex; align-items: center; gap: .3rem; padding: .32rem .7rem; border-radius: 999px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
+    }
+    .tone-classic { background: #F1ECE4; color: #5E544A; }
+    .tone-special { background: #FBE6D6; color: #A6461A; }
+    .tone-gourmet { background: #E9EEDC; color: #4C5A27; }
+    .tone-royal { background: linear-gradient(135deg, #F7EBCF, #EBD6A6); color: #6E5222; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(251,247,240,.85);
+      backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+    .logo-mark {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--ink); color: #F7EBCF; font-family: var(--display); font-weight: 700; font-size: .95rem;
+    }
+    .logo-text { font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
+    .logo-text em { color: var(--accent); }
+    .nav { display: flex; gap: 2rem; }
+    .nav a { text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; padding: 5rem 0 5.5rem; }
+    .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); margin-bottom: 1.4rem; }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 520px; margin-bottom: 2rem; }
+    .hero-cta { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 2.75rem; }
+    .stats { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+    .stats dt { font-family: var(--display); font-size: 1.7rem; font-weight: 600; }
+    .stats dd { font-size: .82rem; color: var(--muted); }
+    .hero-art { position: relative; }
+    .hero-art img {
+      width: 100%; aspect-ratio: 4/4.4; object-fit: cover; border-radius: 32px; box-shadow: var(--shadow);
+      background: var(--surface-2);
+    }
+    .hero-card {
+      position: absolute; left: -28px; bottom: 32px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 1rem 1.25rem; display: grid; gap: .35rem; box-shadow: var(--shadow); min-width: 220px;
+    }
+    .hero-card strong { font-family: var(--display); font-size: 1.15rem; }
+    .hero-price { font-weight: 800; color: var(--accent); font-size: 1.1rem; }
+
+    /* Catálogo */
+    .catalog { background: var(--surface); border-block: 1px solid var(--line); padding: 5.5rem 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .filters { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .chip {
+      font: inherit; font-size: .84rem; font-weight: 600; padding: .5rem 1rem; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; transition: all .2s;
+    }
+    .chip:hover { color: var(--ink); }
+    .chip.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card[hidden] { display: none; }
+    .card-media { position: relative; }
+    .card-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--surface-2); }
+    .card-media .badge { position: absolute; top: 12px; left: 12px; box-shadow: 0 4px 12px rgba(31,26,23,.12); }
+    .card-body { padding: 1.15rem 1.25rem 1.3rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+    .card-cat { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+    .card h3 { font-size: 1.3rem; }
+    .card p { font-size: .9rem; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 1rem; }
+    .price { font-weight: 800; font-size: 1.15rem; color: var(--ink); }
+    .img-fallback { background: linear-gradient(135deg, #F3E3CC, #E7C9A0) !important; min-height: 180px; }
+
+    /* Pasos */
+    .steps { padding: 5.5rem 0; }
+    .steps ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2.5rem 0 3.5rem; }
+    .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+    .steps li span { font-family: var(--display); color: var(--accent); font-size: 1.1rem; font-weight: 700; }
+    .steps li h3 { font-size: 1.4rem; margin: .5rem 0 .4rem; }
+    .cta-band {
+      display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+      background: var(--ink); color: #F7EBCF; border-radius: 28px; padding: 2.25rem 2.5rem;
+    }
+    .cta-band h3 { font-size: 1.8rem; color: #fff; }
+    .cta-band p { color: #CBBFAF; }
+
+    .footer { border-top: 1px solid var(--line); padding: 1.75rem 0; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    /* Modal */
+    .detail {
+      border: none; border-radius: 28px; padding: 0; width: min(880px, 100% - 32px); margin: auto;
+      background: var(--surface); color: var(--ink); box-shadow: 0 40px 80px -20px rgba(31,26,23,.35);
+    }
+    .detail::backdrop { background: rgba(31,26,23,.45); backdrop-filter: blur(4px); }
+    .detail[open] { animation: pop .25s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+    .detail-close {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,.92); font-size: 1.4rem; cursor: pointer; z-index: 2; color: var(--ink);
+    }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1.1fr; }
+    .detail-grid > img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; background: var(--surface-2); }
+    .detail-body { padding: 2.25rem; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
+    .detail-body h3 { font-size: 2rem; }
+    .detail-body h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: .75rem; }
+    .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tags li { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem; font-size: .8rem; }
+    .detail-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; width: 100%; margin: 1rem 0 1.25rem; }
+    .detail-meta div { background: var(--bg); border-radius: 14px; padding: .75rem .9rem; display: grid; }
+    .detail-meta small { color: var(--muted); font-size: .72rem; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 3rem; gap: 2.5rem; }
+      .hero-card { left: 16px; bottom: 16px; }
+      .nav { display: none; }
+      .steps ol { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .detail-grid > img { min-height: 220px; max-height: 260px; }
+    }
+  </style>
 </body>
 </html>
